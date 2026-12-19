@@ -168,6 +168,10 @@ body.is-loading .viewport-hud { opacity: 0; }
 }
 
 .theme-glyph { color: var(--accent); font-size: 0.92rem; line-height: 1; }
+.motion-button { border-color: var(--border); background: transparent; color: var(--muted); }
+.motion-button:hover { color: var(--ink); }
+.motion-button.is-paused { border-color: var(--accent); color: var(--accent); }
+.motion-glyph { font-size: 0.78rem; line-height: 1; }
 
 /* Layer 3: Two-Planet Incursion Preloader */
 .portal-loader {

@@ -7,6 +7,9 @@
   const card = document.getElementById('profile-card');
   const themeButton = document.getElementById('theme-button');
   const themeLabel = document.getElementById('theme-label');
+  const motionButton = document.getElementById('motion-button');
+  const motionLabel = document.getElementById('motion-label');
+  const motionGlyph = motionButton.querySelector('.motion-glyph');
   const themeGlyph = themeButton.querySelector('.theme-glyph');
   const soundButton = document.getElementById('sound-button');
   const soundLabel = document.getElementById('sound-label');
@@ -54,6 +57,24 @@
     window.setTimeout(() => { announcer.textContent = msg; }, 20);
   };
 
+  const updateMotionUi = () => {
+    if (!motionButton || !motionLabel || !motionGlyph) return;
+    motionButton.classList.toggle('is-paused', motionPaused);
+    motionButton.setAttribute('aria-pressed', String(motionPaused));
+    motionButton.setAttribute('aria-label', motionPaused ? 'Resume motion' : 'Pause motion');
+    motionLabel.textContent = motionPaused ? 'Resume motion' : 'Pause motion';
+    motionGlyph.textContent = motionPaused ? '▶' : 'Ⅱ';
+  };
+
+  const setMotionPaused = (paused) => {
+    motionPaused = paused;
+    safeSet('saumya-motion-paused', String(paused));
+    updateMotionUi();
+    if (paused) stopLoop();
+    else if (!document.hidden && canRunCinematic()) startLoop();
+    announce(paused ? 'World motion paused.' : 'World motion resumed.');
+  };
+
   let currentTheme = getInitialTheme();
   let targetMorph = currentTheme === 'light' ? 1.0 : 0.0; // 0 = Doomsday (right), 1 = Ascension (left)
   let currentMorph = targetMorph;
@@ -66,6 +87,7 @@
   let portalToLight = 0.0;
   let isOpeningPortal = false;
   let transitioning = false;
+  let motionPaused = safeGet('saumya-motion-paused') === 'true';
   let timers = [];
 
   const clearTimers = () => {
@@ -1015,7 +1037,7 @@
   };
 
   const startLoop = () => {
-    if (loopRunning || document.hidden || !canRunCinematic()) return;
+    if (motionPaused || loopRunning || document.hidden || !canRunCinematic()) return;
     loopRunning = true;
     lastFrame = performance.now();
     const tick = (now) => {
@@ -1100,7 +1122,7 @@
       announce(`Theme changed to ${toLight ? 'Ascension' : 'Doomsday'}.`);
     };
 
-    if (!canRunCinematic() || !portal) {
+    if (motionPaused || !canRunCinematic() || !portal) {
       commit();
       return;
     }
@@ -1177,6 +1199,7 @@
   enterSoundBtn.addEventListener('click', () => enterFromPortal(true));
   enterMutedBtn.addEventListener('click', () => enterFromPortal(false));
   themeButton.addEventListener('click', () => switchTheme(false));
+  motionButton.addEventListener('click', () => setMotionPaused(!motionPaused));
   soundButton.addEventListener('click', () => audio.toggle());
   copyEmailButton.addEventListener('click', copyEmail);
 
@@ -1186,6 +1209,7 @@
     const key = e.key.toLowerCase();
     if (key === 't') { e.preventDefault(); switchTheme(false); }
     if (key === 'm') { e.preventDefault(); audio.toggle(); }
+    if (key === 'p') { e.preventDefault(); setMotionPaused(!motionPaused); }
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -1221,8 +1245,9 @@
 
   /* ---------- Boot ---------- */
   applyThemeTokens(currentTheme);
+  updateMotionUi();
 
-  if (canRunCinematic() && initCinematic() && portal) {
+  if (!motionPaused && canRunCinematic() && initCinematic() && portal) {
     portalOpen = true;
     portalProgress = 0;
     startLoop();
