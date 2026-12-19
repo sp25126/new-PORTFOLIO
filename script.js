@@ -86,8 +86,8 @@
         float time = u_time * 0.15;
         vec2 focus = vec2(0.30, -0.08);
         float radius = length(p - focus);
-        float ring = exp(-abs(radius - (0.24 + sin(time) * 0.018)) * 34.0) * 0.22;
-        float glow = exp(-radius * 4.6) * 0.24;
+        float ring = exp(-abs(radius - (0.24 + sin(time) * 0.018)) * 110.0) * 0.1;
+        float glow = exp(-radius * 12.0) * 0.03;
         vec3 colour = u_accent * (glow + ring);
         float alpha = (glow + ring) * mix(0.55, 0.9, u_theme);
 
@@ -97,8 +97,8 @@
           float orbit = 0.12 + fract(fi * 0.71) * 0.33;
           vec2 point = focus + vec2(cos(angle), sin(angle)) * orbit;
           float particle = exp(-length(p - point) * 92.0);
-          colour += u_accent * particle * 0.14;
-          alpha += particle * 0.2;
+          colour += u_accent * particle * 0.08;
+          alpha += particle * 0.12;
         }
 
         float scan = sin((uv.y + time * 0.2) * 90.0) * 0.004;
