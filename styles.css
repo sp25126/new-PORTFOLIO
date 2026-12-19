@@ -564,13 +564,15 @@ kbd {
 
 /* Mobile basic version (<= 640px): fast, static radial planet, zero heavy loops */
 @media (max-width: 640px) {
+  .ambient-canvas,
+  .portal-loader,
+  .card-planet-canvas,
+  .planet-progress,
   .shortcut-hint,
   .below-card {
     display: none !important;
   }
   .card-planet-fallback { display: block; }
-  .card-planet-canvas { filter: blur(1px); transform: scale(1.01); }
-  .portal-ui { bottom: 24px; }
 
   .viewport-hud {
     position: static;
