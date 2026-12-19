@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101217" />
+  <meta name="description" content="Saumya Patel, AI Product Developer and AI native builder." />
+  <title>Saumya Patel, AI Product Developer</title>
+  <style>
+    /* Hallmark · v2.0.0 · theme: midnight cobalt · shape: signal-led portfolio · scope: page */
+    /* Critique: the old card was clear but too contained; this redesign gives the work room to lead. */
+    :root {
+      color-scheme: dark;
+      --font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-body: "Helvetica Neue", Arial, sans-serif;
+      --bg: oklch(0.12 0.012 246);
+      --bg-soft: oklch(0.16 0.016 246);
+      --surface: oklch(0.195 0.019 246);
+      --surface-strong: oklch(0.25 0.024 246);
+      --ink: oklch(0.95 0.012 240);
+      --ink-soft: oklch(0.78 0.018 240);
+      --ink-dim: oklch(0.62 0.02 240);
+      --line: oklch(0.95 0.012 240 / 0.17);
+      --primary: oklch(0.76 0.12 230);
+      --primary-deep: oklch(0.35 0.09 236);
+      --bloom: oklch(0.52 0.09 254 / 0.13);
+      --accent: oklch(0.79 0.14 76);
+      --accent-ink: oklch(0.15 0.02 246);
+      --white: oklch(0.99 0.004 240);
+      --shadow: 0 24px 70px oklch(0.03 0.02 246 / 0.42);
+      --radius: 12px;
+      --radius-pill: 999px;
+      --max: 1180px;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: oklch(0.97 0.008 236);
+      --bg-soft: oklch(0.93 0.012 236);
+      --surface: oklch(0.99 0.004 240);
+      --surface-strong: oklch(0.91 0.018 236);
+      --ink: oklch(0.18 0.02 246);
+      --ink-soft: oklch(0.36 0.018 246);
+      --ink-dim: oklch(0.50 0.018 246);
+      --line: oklch(0.18 0.02 246 / 0.16);
+      --primary: oklch(0.47 0.15 234);
+      --primary-deep: oklch(0.34 0.11 238);
+      --bloom: oklch(0.52 0.09 254 / 0.13);
+      --accent: oklch(0.75 0.14 76);
+      --accent-ink: oklch(0.16 0.02 246);
+      --white: oklch(0.99 0.004 240);
+      --shadow: 0 24px 70px oklch(0.25 0.03 246 / 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body { min-height: 100svh; margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.5; transition: background-color 240ms ease, color 240ms ease; }
+    body::before { position: fixed; inset: 0; z-index: -1; pointer-events: none; content: ""; background: radial-gradient(circle at 74% 10%, var(--primary-deep), transparent 24rem), radial-gradient(circle at 7% 90%, var(--bloom), transparent 22rem); }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+
+    .shell { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; min-height: 84px; border-bottom: 1px solid var(--line); }
+    .wordmark { color: var(--ink); font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; letter-spacing: -0.05em; text-decoration: none; }
+    .header-nav { display: flex; align-items: center; gap: 28px; }
+    .header-nav a { color: var(--ink-soft); font-size: 0.83rem; text-decoration: none; }
+    .header-nav a:hover { color: var(--ink); }
+    .header-tools { display: flex; align-items: center; gap: 16px; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 8px 12px; background: transparent; color: var(--ink-soft); cursor: pointer; font-size: 0.77rem; }
+    .theme-toggle:hover { border-color: var(--primary); color: var(--ink); }
+    .theme-toggle:active { transform: translateY(1px); }
+    .theme-toggle:disabled { cursor: not-allowed; opacity: 0.5; }
+    .theme-icon { color: var(--accent); font-size: 0.95rem; line-height: 1; }
+    :where(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr); align-items: end; gap: 72px; min-height: min(720px, calc(100svh - 84px)); padding: 96px 0 88px; }
+    .hero-copy { min-width: 0; }
+    .hero-kicker { margin: 0 0 28px; color: var(--accent); font-size: 0.85rem; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.07em; text-wrap: balance; overflow-wrap: break-word; }
+    h1 { max-width: 8.5ch; margin-bottom: 32px; font-size: clamp(4.2rem, 10vw, 9rem); line-height: 0.82; }
+    .hero-lede { max-width: 43ch; margin-bottom: 32px; color: var(--ink-soft); font-size: clamp(1rem, 1.6vw, 1.18rem); text-wrap: pretty; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid transparent; border-radius: var(--radius-pill); padding: 12px 20px; font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: var(--accent-ink); }
+    .button-primary:hover { background: var(--ink); color: var(--bg); }
+    .button-secondary { border-color: var(--line); color: var(--ink-soft); }
+    .button-secondary:hover { border-color: var(--primary); color: var(--ink); }
+    .signal { position: relative; min-height: 340px; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--surface); }
+    .signal::before { display: block; width: 44px; height: 44px; border: 1px solid var(--primary); border-radius: 50%; margin-bottom: 68px; content: ""; }
+    .signal-index { position: absolute; top: 25px; right: 24px; color: var(--ink-dim); font-size: 0.76rem; }
+    .signal h2 { max-width: 10ch; margin-bottom: 16px; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 0.9; }
+    .signal p { max-width: 29ch; margin-bottom: 0; color: var(--ink-soft); font-size: 0.92rem; }
+    .signal-line { position: absolute; right: 24px; bottom: 24px; left: 24px; height: 1px; background: var(--line); }
+    .signal-line::after { display: block; width: 34%; height: 1px; background: var(--accent); content: ""; }
+
+    .intro-strip { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; }
+    .intro-strip p { margin-bottom: 0; color: var(--ink-soft); font-size: 0.94rem; }
+    .intro-strip p:first-child { color: var(--accent); }
+    .section { padding: 132px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
+    .section-heading h2 { max-width: 10ch; margin-bottom: 0; font-size: clamp(2.7rem, 6vw, 5.4rem); line-height: 0.88; }
+    .section-heading p { max-width: 32ch; margin-bottom: 4px; color: var(--ink-dim); font-size: 0.9rem; }
+    .work-list { border-top: 1px solid var(--line); }
+    .work-item { display: grid; grid-template-columns: 0.28fr 1fr 0.46fr; align-items: center; gap: 32px; min-height: 124px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color 180ms ease, transform 180ms ease; }
+    .work-item:hover { background: var(--surface); transform: translateX(8px); }
+    .work-number { color: var(--accent); font-size: 0.8rem; }
+    .work-name { margin: 0; font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.8rem); font-weight: 700; letter-spacing: -0.06em; line-height: 0.92; }
+    .work-type { justify-self: end; color: var(--ink-dim); font-size: 0.82rem; text-align: right; }
+    .capabilities { display: grid; grid-template-columns: 0.42fr 1fr; gap: 32px; border-top: 1px solid var(--line); padding-top: 28px; }
+    .capabilities h2 { max-width: 8ch; margin-bottom: 0; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 0.88; }
+    .skill-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .skill-card { min-height: 172px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--surface); }
+    .skill-card strong { display: block; margin-bottom: 32px; font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.04em; line-height: 0.95; }
+    .skill-card span { color: var(--ink-dim); font-size: 0.82rem; }
+    .resume-band { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; border-top: 1px solid var(--line); padding: 36px 0; }
+    .resume-band h2 { margin-bottom: 0; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 0.9; }
+    .resume-band p { max-width: 30ch; margin-bottom: 0; color: var(--ink-soft); font-size: 0.9rem; }
+    .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--ink-dim); font-size: 0.78rem; }
+    .site-footer p { margin-bottom: 0; }
+
+    @media (max-width: 780px) {
+      .shell { width: min(calc(100% - 32px), 560px); }
+      .site-header { min-height: 70px; }
+      .header-nav { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 56px; min-height: 0; padding: 80px 0 64px; }
+      h1 { max-width: 7ch; font-size: clamp(4rem, 20vw, 7rem); }
+      .signal { min-height: 290px; }
+      .signal::before { margin-bottom: 48px; }
+      .intro-strip, .capabilities { grid-template-columns: 1fr; gap: 24px; }
+      .section { padding: 84px 0; }
+      .section-heading { display: block; margin-bottom: 32px; }
+      .section-heading h2 { margin-bottom: 24px; }
+      .work-item { grid-template-columns: 38px 1fr; gap: 16px; min-height: 112px; }
+      .work-type { grid-column: 2; justify-self: start; margin-top: -24px; text-align: left; }
+      .work-item:hover { transform: translateX(4px); }
+      .skill-list { grid-template-columns: 1fr; }
+      .skill-card { min-height: 0; }
+      .skill-card strong { margin-bottom: 16px; }
+      .resume-band { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="#top" aria-label="Saumya Patel home">SP / 26</a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#resume">Resume</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Light mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Saumya Patel builds useful systems.</h1>
+        <p class="hero-lede">AI product development, automation workflows, and intelligent systems.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#work">Explore the work</a>
+          <a class="button button-secondary" href="Saumya_Patel_Resume (2).pdf" target="_blank" rel="noopener">Open resume</a>
+        </div>
+      </div>
+      <aside class="signal" aria-label="Profile focus">
+        <span class="signal-index">01 / profile</span>
+        <h2>From signal to something that works.</h2>
+        <p>Frontend leaning product development, automation workflows, and practical AI experiences.</p>
+        <span class="signal-line" aria-hidden="true"></span>
+      </aside>
+    </section>
+
+    <div class="intro-strip shell">
+      <p>Independent product builder</p>
+      <p>Building at the intersection of product thinking, frontend craft, and AI assisted development.</p>
+    </div>
+
+    <section class="section shell" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected work</h2>
+        <p>Projects and experience named in the resume, shaped into products, systems, and useful interfaces.</p>
+      </div>
+      <div class="work-list">
+        <a class="work-item" href="#resume"><span class="work-number">01</span><h3 class="work-name">Synapulse AI / SAPRIL</h3><span class="work-type">AI product development</span></a>
+        <a class="work-item" href="#resume"><span class="work-number">02</span><h3 class="work-name">Neuromail</h3><span class="work-type">Automation workflow</span></a>
+        <a class="work-item" href="#resume"><span class="work-number">03</span><h3 class="work-name">TheClearFortress</h3><span class="work-type">Shopify themes and landing pages</span></a>
+        <a class="work-item" href="#resume"><span class="work-number">04</span><h3 class="work-name">Shiksha Sahayak</h3><span class="work-type">Product prototype</span></a>
+      </div>
+    </section>
+
+    <section class="section shell" id="skills" aria-labelledby="skills-title">
+      <div class="capabilities">
+        <h2 id="skills-title">What I bring</h2>
+        <div class="skill-list">
+          <article class="skill-card"><strong>AI assisted development</strong><span>Turning ideas into working software with speed and care.</span></article>
+          <article class="skill-card"><strong>Automation workflows</strong><span>Connecting repetitive work into intelligent, useful systems.</span></article>
+          <article class="skill-card"><strong>Frontend engineering</strong><span>Making product experiences clear, responsive, and considered.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="resume-band shell" id="resume" aria-labelledby="resume-title">
+      <div><h2 id="resume-title">The full context is in the resume.</h2><p>Explore the complete profile, experience, education, projects, and links.</p></div>
+      <a class="button button-primary" href="Saumya_Patel_Resume (2).pdf" target="_blank" rel="noopener">View resume</a>
+    </section>
+  </main>
+
+  <footer class="site-footer shell"><p>Saumya Patel, AI Product Developer</p><p>Profile site</p></footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.querySelector('.theme-toggle');
+      const label = toggle.querySelector('.theme-label');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      const setTheme = (theme) => {
+        const isLight = theme === 'light';
+        root.dataset.theme = isLight ? 'light' : 'dark';
+        toggle.setAttribute('aria-pressed', String(isLight));
+        toggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        label.textContent = isLight ? 'Dark mode' : 'Light mode';
+        metaTheme.setAttribute('content', isLight ? '#f4f6fa' : '#101217');
+      };
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('profile-theme'); } catch (error) { savedTheme = null; }
+      const systemTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      setTheme(savedTheme || systemTheme);
+
+      toggle.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        setTheme(nextTheme);
+        try { localStorage.setItem('profile-theme', nextTheme); } catch (error) { /* Preference storage is optional. */ }
+      });
+    })();
+  </script>
+</body>
+</html>
