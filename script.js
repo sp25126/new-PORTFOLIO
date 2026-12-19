@@ -44,7 +44,7 @@
     const mem = navigator.deviceMemory || 4;
     return cores <= 2 || mem <= 2;
   };
-  const canRunCinematic = () => hasWebGL && !isMobile() && !isLowEndDevice();
+  const canRunCinematic = () => hasWebGL && !isReducedMotion();
 
   const safeGet = (k) => { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
   const safeSet = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
@@ -363,7 +363,7 @@
       if (lost) return;
       const rect = canvas.getBoundingClientRect();
       // Cap DPR at 1.0 for smooth 60fps on integrated GPUs with soft atmospheric shaders
-      const dpr = 1.0;
+      const dpr = isMobile() ? 0.75 : 1.0;
       const w = Math.max(1, Math.floor(rect.width * dpr));
       const h = Math.max(1, Math.floor(rect.height * dpr));
       if (w !== width || h !== height) {
@@ -1221,8 +1221,13 @@
   if (mqMobile) {
     const onBreakpoint = () => {
       if (isMobile()) {
-        stopLoop();
-        finishIntroImmediate();
+        if (canRunCinematic()) {
+          if (!ambient && !planet) initCinematic();
+          startLoop();
+        } else {
+          stopLoop();
+          finishIntroImmediate();
+        }
       } else if (canRunCinematic()) {
         if (!ambient && !planet) initCinematic();
         startLoop();
