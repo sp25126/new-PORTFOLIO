@@ -35,6 +35,7 @@
   let isPinMode = false;
   let draftPosition = null;
   let openPinId = null;
+  let webgl = null;
 
   const announce = (message) => {
     announcer.textContent = '';
@@ -51,6 +52,141 @@
 
   const prefersLight = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
 
+  const hexToRgb = (value) => {
+    const hex = value.trim().replace('#', '');
+    if (hex.length !== 6) return [1, 1, 1];
+    const number = Number.parseInt(hex, 16);
+    return [((number >> 16) & 255) / 255, ((number >> 8) & 255) / 255, (number & 255) / 255];
+  };
+
+  const initWebGL = () => {
+    const canvas = document.getElementById('webgl-canvas');
+    if (!canvas) return null;
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+    if (!gl) {
+      card.classList.add('webgl-fallback');
+      return null;
+    }
+
+    const vertexSource = `
+      attribute vec2 a_position;
+      void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
+    `;
+    const fragmentSource = `
+      precision highp float;
+      uniform vec2 u_resolution;
+      uniform float u_time;
+      uniform vec3 u_accent;
+      uniform float u_theme;
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+        vec2 p = uv - 0.5;
+        p.x *= u_resolution.x / u_resolution.y;
+        float time = u_time * 0.15;
+        vec2 focus = vec2(0.30, -0.08);
+        float radius = length(p - focus);
+        float ring = exp(-abs(radius - (0.24 + sin(time) * 0.018)) * 34.0) * 0.22;
+        float glow = exp(-radius * 4.6) * 0.24;
+        vec3 colour = u_accent * (glow + ring);
+        float alpha = (glow + ring) * mix(0.55, 0.9, u_theme);
+
+        for (int i = 0; i < 18; i++) {
+          float fi = float(i);
+          float angle = fi * 2.399 + time * (0.16 + fract(fi * 0.173) * 0.12);
+          float orbit = 0.12 + fract(fi * 0.71) * 0.33;
+          vec2 point = focus + vec2(cos(angle), sin(angle)) * orbit;
+          float particle = exp(-length(p - point) * 92.0);
+          colour += u_accent * particle * 0.14;
+          alpha += particle * 0.2;
+        }
+
+        float scan = sin((uv.y + time * 0.2) * 90.0) * 0.004;
+        colour += u_accent * scan;
+        gl_FragColor = vec4(colour, clamp(alpha, 0.0, 0.42));
+      }
+    `;
+
+    const compile = (type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        gl.deleteShader(shader);
+        throw new Error('WebGL shader compilation failed');
+      }
+      return shader;
+    };
+
+    try {
+      const program = gl.createProgram();
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('WebGL program link failed');
+      gl.useProgram(program);
+
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+      const position = gl.getAttribLocation(program, 'a_position');
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+      const uniforms = {
+        resolution: gl.getUniformLocation(program, 'u_resolution'),
+        time: gl.getUniformLocation(program, 'u_time'),
+        accent: gl.getUniformLocation(program, 'u_accent'),
+        theme: gl.getUniformLocation(program, 'u_theme')
+      };
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const scale = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, Math.floor(rect.width * scale));
+        const height = Math.max(1, Math.floor(rect.height * scale));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+          gl.viewport(0, 0, width, height);
+        }
+      };
+
+      const render = (time) => {
+        resize();
+        const style = getComputedStyle(root);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+        gl.uniform1f(uniforms.time, time || 0);
+        gl.uniform3fv(uniforms.accent, hexToRgb(style.getPropertyValue('--accent')));
+        gl.uniform1f(uniforms.theme, root.dataset.theme === 'dark' ? 1 : 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      };
+
+      let animationFrame = 0;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const loop = (time) => {
+        if (!document.hidden) render(time);
+        animationFrame = window.requestAnimationFrame(loop);
+      };
+
+      render(0);
+      if (!reduceMotion) animationFrame = window.requestAnimationFrame(loop);
+      window.addEventListener('resize', resize, { passive: true });
+      canvas.addEventListener('webglcontextlost', (event) => {
+        event.preventDefault();
+        window.cancelAnimationFrame(animationFrame);
+        card.classList.add('webgl-fallback');
+      }, false);
+
+      return { render, resize };
+    } catch (error) {
+      card.classList.add('webgl-fallback');
+      return null;
+    }
+  };
+
   const updateThemeControls = (theme) => {
     const isLight = theme === 'light';
     themeLabel.textContent = isLight ? 'Ascension' : 'Doomsday';
@@ -63,6 +199,7 @@
   const setTheme = (theme) => {
     root.dataset.theme = theme;
     updateThemeControls(theme);
+    if (webgl) webgl.render(0);
   };
 
   const getTheme = () => {
@@ -280,6 +417,7 @@
     }
   });
 
+  webgl = initWebGL();
   setTheme(getTheme());
   loadPins();
   saveUserPins();
