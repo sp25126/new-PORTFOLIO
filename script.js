@@ -87,6 +87,7 @@
     let mp3Gain = null;
     let mp3El = null;
     let mp3Probed = false;
+    const trackUrl = encodeURI('SIENNA_SPIRO_-_The_End_of_the_World_(mp3.pm).m4a');
     let active = false;
     let muted = true;
 
@@ -163,40 +164,46 @@
     };
 
     const probeOptionalMp3 = async () => {
-      if (mp3Probed || !ctx) return;
+      if (mp3Probed && mp3El) {
+        try { await mp3El.play(); return true; } catch (e) { return false; }
+      }
       mp3Probed = true;
       try {
-        mp3El = new Audio('SIENNA_SPIRO_-_The_End_of_the_World_(mp3.pm).m4a');
+        mp3El = new Audio(trackUrl);
         mp3El.loop = true;
         mp3El.preload = 'auto';
-        const src = ctx.createMediaElementSource(mp3El);
-        src.connect(mp3Gain);
+        mp3El.volume = 0.7;
         await mp3El.play();
-        const now = ctx.currentTime;
-        synthBus.gain.setTargetAtTime(0.0, now, 0.45);
-        mp3Gain.gain.setTargetAtTime(0.55, now, 0.45);
+        if (ctx && synthBus) synthBus.gain.setTargetAtTime(0.0, ctx.currentTime, 0.45);
+        return true;
       } catch (e) {
-        // Optional track absent or blocked — keep built-in synth seamlessly.
+        mp3El = null;
+        return false;
       }
     };
 
     const enable = async () => {
-      if (isMobile()) return;
-      if (!ensureCtx()) return;
-      if (ctx.state === 'suspended') {
+      const trackStarted = probeOptionalMp3();
+      const hasContext = ensureCtx();
+      if (!hasContext && !(await trackStarted)) return;
+      if (ctx && ctx.state === 'suspended') {
         try { await ctx.resume(); } catch (e) {}
       }
       active = true;
       muted = false;
-      master.gain.setTargetAtTime(0.36, ctx.currentTime, 0.35);
+      if (ctx && master) master.gain.setTargetAtTime(0.36, ctx.currentTime, 0.35);
       updateSoundUi();
-      probeOptionalMp3();
+      await trackStarted;
     };
 
     const setMuted = (nextMuted) => {
       muted = nextMuted;
       if (ctx && master) {
         master.gain.setTargetAtTime(muted ? 0.0 : 0.36, ctx.currentTime, 0.14);
+      }
+      if (mp3El) {
+        if (muted) mp3El.pause();
+        else mp3El.play().catch(() => {});
       }
       updateSoundUi();
     };
@@ -259,6 +266,10 @@
     document.addEventListener('visibilitychange', () => {
       if (!ctx || !active || muted) return;
       master.gain.setTargetAtTime(document.hidden ? 0.0 : 0.36, ctx.currentTime, 0.15);
+      if (mp3El) {
+        if (document.hidden) mp3El.pause();
+        else mp3El.play().catch(() => {});
+      }
     });
 
     updateSoundUi();
@@ -1174,7 +1185,7 @@
     if (typing) return;
     const key = e.key.toLowerCase();
     if (key === 't') { e.preventDefault(); switchTheme(false); }
-    if (key === 'm' && !isMobile()) { e.preventDefault(); audio.toggle(); }
+    if (key === 'm') { e.preventDefault(); audio.toggle(); }
   });
 
   document.addEventListener('visibilitychange', () => {
