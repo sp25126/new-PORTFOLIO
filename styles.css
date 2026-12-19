@@ -567,7 +567,6 @@ kbd {
   .ambient-canvas,
   .portal-loader,
   .card-planet-canvas,
-  .sound-button,
   .planet-progress,
   .shortcut-hint,
   .below-card {
@@ -580,6 +579,11 @@ kbd {
     padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
     opacity: 1 !important;
   }
+  .hud-right { width: 100%; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+  .hud-pill { min-width: 44px; min-height: 44px; padding: 0 10px; font-size: 0; }
+  .hud-pill .theme-glyph,
+  .hud-pill .motion-glyph { font-size: 0.95rem; }
+  .sound-button { display: inline-flex !important; padding: 0 10px; }
   .page-shell {
     min-height: auto;
     padding: 14px max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
