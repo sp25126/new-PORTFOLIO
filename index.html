@@ -6,23 +6,28 @@
   <meta name="description" content="Saumya Patel, AI Product Developer and Frontend-Leaning Product Engineer." />
   <meta name="theme-color" content="#f7f5f0" />
   <title>Saumya Patel | AI Product Developer</title>
+  <script>document.documentElement.dataset.js = 'true';</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-loading">
+  <div class="portal-loader" id="portal-loader" role="status" aria-live="polite" aria-label="Opening Saumya Patel's profile">
+    <canvas class="portal-canvas" id="portal-canvas" aria-hidden="true"></canvas>
+    <div class="portal-ui">
+      <span class="portal-label" id="portal-label">Opening profile</span>
+      <button class="portal-enter" id="enter-profile" type="button">Enter profile</button>
+    </div>
+  </div>
+
   <main class="page-shell">
     <article class="profile-card" id="profile-card" aria-labelledby="profile-name">
+      <canvas class="webgl-canvas" id="webgl-canvas" aria-hidden="true"></canvas>
+
       <header class="card-header">
         <a class="brand-mark" href="#profile-card" aria-label="Saumya Patel profile">SP</a>
-        <div class="header-actions">
-          <button class="control-button pin-mode-button" id="pin-mode-button" type="button" aria-pressed="false">
-            <span class="control-dot" aria-hidden="true"></span>
-            <span>Pin Mode: <strong id="pin-mode-label">OFF</strong></span>
-          </button>
-          <button class="control-button theme-button" id="theme-button" type="button" aria-pressed="false" aria-label="Switch to dark Doomsday mode">
-            <span class="theme-glyph" aria-hidden="true">✦</span>
-            <span id="theme-label">Ascension</span>
-          </button>
-        </div>
+        <button class="control-button theme-button" id="theme-button" type="button" aria-pressed="false" aria-label="Switch to dark Doomsday mode">
+          <span class="theme-glyph" aria-hidden="true">&#x2726;</span>
+          <span id="theme-label">Ascension</span>
+        </button>
       </header>
 
       <section class="profile-main">
@@ -34,7 +39,7 @@
         </div>
 
         <div class="profile-aside">
-          <div class="portrait" aria-hidden="true"><span>SP</span></div>
+          <div class="world-window" aria-hidden="true"><span class="world-core"></span></div>
           <p class="location">Ahmedabad, India</p>
         </div>
 
@@ -52,37 +57,22 @@
         </section>
 
         <nav class="links-row" aria-label="Profile links">
-          <a href="https://stage.entrext.com" target="_blank" rel="noopener noreferrer">Stage <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/sp25126" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://linkedin.com/in/saumya-rajeshbhai-patel-857290372" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://stage.entrext.com" target="_blank" rel="noopener noreferrer">Stage <span aria-hidden="true">&#x2197;</span></a>
+          <a href="https://github.com/sp25126" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#x2197;</span></a>
+          <a href="https://linkedin.com/in/saumya-rajeshbhai-patel-857290372" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#x2197;</span></a>
           <button class="copy-email" id="copy-email" type="button" data-email="saumyavishwam@gmail.com">Copy email</button>
         </nav>
       </section>
 
       <footer class="card-footer">
         <span>AI-native builder</span>
-        <span aria-hidden="true">STAGE / review ready</span>
+        <span>Ahmedabad, India</span>
       </footer>
-
-      <div class="pin-layer" id="pin-layer" aria-live="polite"></div>
-      <div class="pin-popover" id="pin-popover" hidden>
-        <form id="pin-form">
-          <label for="pin-note">Review note</label>
-          <input id="pin-note" name="note" type="text" maxlength="120" autocomplete="off" placeholder="Leave a short note" />
-          <div class="popover-actions">
-            <button class="mini-button mini-button-quiet" id="cancel-pin" type="button">Cancel</button>
-            <button class="mini-button mini-button-primary" type="submit">Drop pin</button>
-          </div>
-        </form>
-      </div>
-      <canvas class="webgl-canvas" id="webgl-canvas" aria-hidden="true"></canvas>
-      <div class="pin-note-popover" id="pin-status-card" hidden></div>
     </article>
 
     <div class="below-card">
       <p id="status-announcer" class="sr-only" aria-live="polite"></p>
-      <button class="clear-pins" id="clear-pins" type="button" hidden>Clear your pins</button>
-      <p class="shortcut-hint"><kbd>T</kbd> theme toggle <span aria-hidden="true">·</span> <kbd>Esc</kbd> close pin</p>
+      <p class="shortcut-hint"><kbd>T</kbd> theme toggle <span aria-hidden="true">&#x00B7;</span> <kbd>Esc</kbd> skip transition</p>
     </div>
   </main>
 
